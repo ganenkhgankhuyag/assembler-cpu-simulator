@@ -1,0 +1,57 @@
+
+name: Build Browser Demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install Emscripten
+        uses: emscripten-core/setup-emsdk@v15
+        with:
+          version: 5.0.1
+
+      - name: Compile assembler
+        run: |
+          emcc -O1 -Dmain=assembler_cli_main \
+            -c assembler.c -o assembler.o
+
+      - name: Build WebAssembly interface
+        run: |
+          mkdir -p dist
+
+          emcc -O1 browser/bridge.c assembler.o \
+            --no-entry \
+            -sMODULARIZE=1 \
+            -sEXPORT_NAME=createCpuDemo \
+            -sSINGLE_FILE=1 \
+            -sENVIRONMENT=web,node \
+            -sALLOW_MEMORY_GROWTH=1 \
+            -sFORCE_FILESYSTEM=1 \
+            -sEXPORTED_RUNTIME_METHODS=ccall,FS \
+            -sEXPORTED_FUNCTIONS=_demo_reset,_demo_assemble,_demo_load,_demo_step,_demo_active,_demo_pc,_demo_ir,_demo_reg,_demo_mem,_demo_memory_size,_demo_next_id,_demo_process \
+            -o dist/cpu-demo.js
+
+          cp browser/index.html dist/index.html
+
+      - name: Test WebAssembly implementation
+        run: node browser/smoke.cjs "$PWD/dist/cpu-demo.js"
+
+      - name: Upload browser demo
+        uses: actions/upload-artifact@v4
+        with:
+          name: cpu-browser-demo
+          path: dist/
+          retention-days: 7
