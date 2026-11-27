@@ -1,0 +1,29 @@
+
+name: Build and Test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Build assembler and simulator
+        run: make
+
+      - name: Run automated tests
+        shell: bash
+        run: |
+          set -o pipefail
+          make test | tee test-results.txt
+          grep -Fx "Passed: 29/29" test-results.txt
