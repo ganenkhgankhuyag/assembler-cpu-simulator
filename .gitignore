@@ -1,0 +1,6 @@
+/assembler
+/simulator
+*.bin
+*.hex
+*.got
+__pycache__/

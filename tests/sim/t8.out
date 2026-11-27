@@ -1,0 +1,77 @@
+> > > > 00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+03000000
+00000000
+00000000
+> Process ID: 0
+Process Name: tests/sim/t8.bin
+Code Address: 00000000
+Stack Address: 03000000
+
+Process ID: 1
+Process Name: tests/sim/t9.bin
+Code Address: 04000000
+Stack Address: 07000000
+
+Process ID: 2
+Process Name: tests/sim/t10.bin
+Code Address: 08000000
+Stack Address: 0b000000
+> > 00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+03000000
+00000000
+00000000
+> Process ID: 0
+Process Name: tests/sim/t8.bin
+Code Address: 00000000
+Stack Address: 03000000
+
+Process ID: 2
+Process Name: tests/sim/t10.bin
+Code Address: 08000000
+Stack Address: 0b000000
+> > 00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+00000000
+0b000000
+00000000
+00000000
+> Process ID: 2
+Process Name: tests/sim/t10.bin
+Code Address: 08000000
+Stack Address: 0b000000
+> > > ID Error
+> 

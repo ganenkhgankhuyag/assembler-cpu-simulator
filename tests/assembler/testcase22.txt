@@ -1,0 +1,9 @@
+% Test labeling lines and using them as operators.
+one: addi $zero $zero two
+two: addi $zero $zero one
+three: lw $zero $zero three
+ThisIsAReallyLongLabelBecuaseThereIsNothingInTheGrammarSpecificationThatLimitsHowLongALabelCanBeButItMightBeTheCaseThatIReallyLongLabelLikeThisOneWouldCauseAnErrorIfTheCodeDoesNotProperlyAllocateMemoryWhenParsingTheFileNowIveRunOutOfThingsToTypeButIWantToGetToGetABitFurther: lw $zero $zero three
+Three: sw $zero $zero THREE
+THREE: sw $zero $zero Three
+ThReE: beq $zero $zero ThisIsAReallyLongLabelBecuaseThereIsNothingInTheGrammarSpecificationThatLimitsHowLongALabelCanBeButItMightBeTheCaseThatIReallyLongLabelLikeThisOneWouldCauseAnErrorIfTheCodeDoesNotProperlyAllocateMemoryWhenParsingTheFileNowIveRunOutOfThingsToTypeButIWantToGetToGetABitFurther
+tHrEe: beq $zero $zero one

@@ -1,0 +1,12 @@
+start: add $t0 $t1 $t2
+nand $s0 $s1 $s2
+addi $a0 $zero -5
+lw $t0 $sp data
+sw $t0 $sp data
+beq $t0 $t1 end
+jalr $ra $t0
+halt
+
+data: .word 5
+ref: .word start
+end: .word -1

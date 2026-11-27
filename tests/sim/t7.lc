@@ -1,0 +1,3 @@
+lw $t1 $zero number
+halt
+number: .word 12

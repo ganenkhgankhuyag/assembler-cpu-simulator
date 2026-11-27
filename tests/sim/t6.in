@@ -1,0 +1,12 @@
+load tests/sim/t6.bin
+load tests/sim/t7.bin
+reg
+mem
+jobs
+step
+step
+step
+reg
+mem
+jobs
+exit

@@ -1,0 +1,7 @@
+load tests/sim/p3.bin
+step
+step
+step
+step
+jobs
+exit

@@ -1,0 +1,4 @@
+load tests/sim/p1.bin
+jobs
+reg
+exit

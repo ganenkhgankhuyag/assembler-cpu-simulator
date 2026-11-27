@@ -1,0 +1,4 @@
+load tests/sim/p2.bin
+run
+jobs
+exit

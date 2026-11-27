@@ -1,0 +1,10 @@
+> > > Process ID: 0
+Process Name: tests/sim/p1.bin
+Code Address: 00000000
+Stack Address: 06000000
+
+Process ID: 1
+Process Name: tests/sim/p1.bin
+Code Address: 07000000
+Stack Address: 0d000000
+> 

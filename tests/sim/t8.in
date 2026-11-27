@@ -1,0 +1,15 @@
+load tests/sim/t8.bin
+load tests/sim/t9.bin
+load tests/sim/t10.bin
+reg
+jobs
+kill 1
+reg
+jobs
+kill 0
+reg
+jobs
+kill 2
+jobs
+kill 0
+exit

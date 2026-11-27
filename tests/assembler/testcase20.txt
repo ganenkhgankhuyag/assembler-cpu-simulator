@@ -1,0 +1,3 @@
+beq $t0 $t1 end
+halt
+end: .word 5

@@ -1,0 +1,3 @@
+x: add $t0 $t1 $t2
+x: halt
+.word 5
