@@ -51,3 +51,6 @@ const createCpuDemo = require(process.argv[2]);
   assert.equal(call('demo_active'),-1);
   console.log('WebAssembly smoke test passed: assembly, registers, scheduling, context restoration and reset.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
+
+  console.log('WebAssembly smoke test passed: assembly, registers, scheduling, context restoration and reset.');
+})().catch(error => { console.error(error); process.exitCode = 1; });
