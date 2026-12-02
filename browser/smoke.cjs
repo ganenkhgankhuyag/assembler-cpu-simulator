@@ -34,5 +34,20 @@ const createCpuDemo = require(process.argv[2]);
   assert.equal(call('demo_active'), -1);
   assert.equal(call('demo_reset', 16, 2, 1), 1);
   assert.equal(call('demo_memory_size'), 16);
+  for (const source of ['invalid $t0 $zero 5\n', 'addi $t0 $zero 524288\n', 'beq $zero $zero missing\n']) {
+    lines.length = 0;
+    m.FS.writeFile('/demo.lc', source);
+    assert.equal(call('demo_assemble'), 0);
+    assert.match(lines.join(' '), /Syntax Error/);
+  }
+  assert.equal(call('demo_active'), -1);
+  load('addi $t0 $zero 42\nsw $t0 $zero data\nlw $v0 $zero data\nhalt\ndata: .word 0\n');
+  for (let i=0;i<3;i++) assert.equal(call('demo_step'),0);
+  assert.equal(call('demo_reg',2),42);
+  assert.equal(call('demo_step'),1);
+  for(let i=0;i<16;i++) assert.equal(call('demo_mem',i),0);
+  load('lw $t0 $zero 100\nhalt\n');
+  assert.equal(call('demo_step'),-1);
+  assert.equal(call('demo_active'),-1);
   console.log('WebAssembly smoke test passed: assembly, registers, scheduling, context restoration and reset.');
 })().catch(error => { console.error(error); process.exitCode = 1; });
