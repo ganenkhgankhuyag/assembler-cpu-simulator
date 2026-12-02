@@ -1,4 +1,3 @@
-
 name: Build Browser Demo
 
 on:
@@ -12,11 +11,18 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+
+      - name: Original native regression tests
+        run: |
+          make
+          set -o pipefail
+          make test | tee test-results.txt
+          grep -Fx 'Passed: 29/29' test-results.txt
 
       - name: Install Emscripten
         uses: emscripten-core/setup-emsdk@v15
@@ -31,7 +37,6 @@ jobs:
       - name: Build WebAssembly interface
         run: |
           mkdir -p dist
-
           emcc -O1 browser/bridge.c assembler.o \
             --no-entry \
             -sMODULARIZE=1 \
@@ -43,11 +48,19 @@ jobs:
             -sEXPORTED_RUNTIME_METHODS=ccall,FS \
             -sEXPORTED_FUNCTIONS=_demo_reset,_demo_assemble,_demo_load,_demo_step,_demo_active,_demo_pc,_demo_ir,_demo_reg,_demo_mem,_demo_memory_size,_demo_next_id,_demo_process \
             -o dist/cpu-demo.js
-
           cp browser/index.html dist/index.html
 
       - name: Test WebAssembly implementation
         run: node browser/smoke.cjs "$PWD/dist/cpu-demo.js"
+
+      - name: Install browser testing tools
+        run: |
+          python3 -m venv .browser-test-env
+          .browser-test-env/bin/python -m pip install playwright==1.57.0
+          .browser-test-env/bin/python -m playwright install --with-deps chromium
+
+      - name: Test interactive interface in Chromium
+        run: .browser-test-env/bin/python browser/e2e.py dist/index.html
 
       - name: Upload browser demo
         uses: actions/upload-artifact@v4
