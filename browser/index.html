@@ -10,7 +10,21 @@
 </style>
 </head>
 <body>
-<header><h1>Assembler &amp; Multiprocess CPU Simulator</h1><p class="muted">C · Computer Architecture · Operating Systems</p></header>
+<header>
+    <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px;">
+        <a href="https://ganenkhgankhuyag.github.io/">
+            &larr; Back to portfolio
+        </a>
+        <a href="https://github.com/ganenkhgankhuyag/assembler-cpu-simulator">
+            View source on GitHub &rarr;
+        </a>
+    </div>
+
+    <h1>Assembler &amp; Multiprocess CPU Simulator</h1>
+    <p class="muted">
+        C · Computer Architecture · Operating Systems
+    </p>
+</header>
 <nav class="toolbar" aria-label="Project views"><button id="overviewtab" aria-pressed="true" aria-controls="overview">Overview</button><button id="worktab" aria-pressed="false" aria-controls="workbench">Simulator</button><button id="reftab" aria-pressed="false" aria-controls="reference">Language reference</button></nav>
 <section class="overview" id="overview">
 <section><h2>About the project</h2><p class="lead">A simulated computing system featuring a two-pass assembler, a custom 32-bit instruction set, and multiprocess execution on a shared CPU. The system integrates assembly parsing, symbolic label resolution, machine-code generation, memory management, and round-robin process scheduling.</p><p>Each process maintains an independent execution state, with configurable time slices, context switching, and virtual-to-physical address translation. The interactive simulator visualizes instruction execution, register updates, memory allocation, and scheduling behavior.</p><div class="actions"><button class="primary" id="launch">Open simulator</button><button id="readref">Read language reference</button></div></section>
